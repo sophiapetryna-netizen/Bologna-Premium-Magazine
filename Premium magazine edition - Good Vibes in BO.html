@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Vibes in Bologna — The Magazine · Issue №01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE6;
+    --dark: #1C1208;
+    --orange: #C94B25;
+    --muted: #8A7968;
+    --light-border: #E3D9CC;
+    --dark-bg: #1C1208;
+    --warm-mid: #3A2810;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--cream);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--dark-bg);
+    color: white;
+    padding: 56px 40px 48px;
+    text-align: center;
+  }
+  .cover-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .cover-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #C8B9A8;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .cover-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+    margin: 0 auto 28px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: #D88A6A;
+    display: block;
+  }
+  .cover-subtitle {
+    font-size: 13px;
+    color: #8A7968;
+    margin-top: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #C8B9A8;
+    margin-top: 32px;
+    line-height: 1.5;
+  }
+
+  /* ── PREMIUM BADGE ── */
+  .premium-badge {
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 12px 40px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── LETTER FROM EDITOR ── */
+  .letter {
+    padding: 40px 40px 36px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .letter-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+  .letter h2 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .letter p {
+    font-size: 15px;
+    color: var(--dark);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .letter p:last-child { margin-bottom: 0; }
+  .letter .signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  /* ── CONTENTS ── */
+  .contents {
+    background: var(--dark-bg);
+    padding: 36px 40px;
+    color: white;
+  }
+  .contents-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .contents-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    align-items: flex-start;
+  }
+  .contents-item:last-child { border-bottom: none; }
+  .contents-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--orange);
+    opacity: 0.7;
+    min-width: 36px;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .contents-info {}
+  .contents-cat {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7968;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  .contents-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .contents-sub {
+    font-size: 12px;
+    color: #7A6A58;
+    line-height: 1.4;
+  }
+
+  /* ── CHAPTER DIVIDERS ── */
+  .chapter-divider {
+    background: var(--orange);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-style: italic;
+    color: rgba(255,255,255,0.25);
+    line-height: 1;
+  }
+  .chapter-info {}
+  .chapter-cat {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+  .chapter-title em { font-style: italic; }
+
+  /* ── ARTICLE SECTIONS ── */
+  .article {
+    padding: 36px 40px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .article-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .article h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .article h3 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .article .article-meta {
+    font-size: 12px;
+    color: var(--orange);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+  .article p {
+    font-size: 15px;
+    color: #3A2810;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .article p:last-child { margin-bottom: 0; }
+  .article .pull-quote {
+    border-left: 3px solid var(--orange);
+    padding: 16px 20px;
+    margin: 20px 0;
+    background: #FDF2EC;
+    border-radius: 0 4px 4px 0;
+  }
+  .article .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+  .article .need-to-know {
+    background: var(--dark-bg);
+    color: white;
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-top: 20px;
+  }
+  .article .need-to-know .ntk-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .article .need-to-know .ntk-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #C8B9A8;
+    line-height: 1.4;
+  }
+  .article .need-to-know .ntk-row:last-child { margin-bottom: 0; }
+  .ntk-key {
+    color: #8A7968;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    min-width: 80px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── GIRLIE GUIDE ── */
+  .girlie-header {
+    background: #FDF2EC;
+    padding: 28px 40px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .girlie-header .gh-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .girlie-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .girlie-header h2 em { color: var(--orange); font-style: italic; }
+  .girlie-header p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── MARKET GUIDE ── */
+  .market-grid {
+    padding: 36px 40px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .market-grid .mg-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .market-grid h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .market-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .market-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .market-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .market-when {
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .market-desc {
+    font-size: 13px;
+    color: #4A3C2A;
+    line-height: 1.6;
+  }
+
+  /* ── SECRET SECTION ── */
+  .secrets {
+    background: var(--dark-bg);
+    color: white;
+    padding: 40px 40px;
+  }
+  .secrets .s-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .secrets h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: white;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .secrets h2 em { color: #D88A6A; font-style: italic; }
+  .secrets .intro-text {
+    font-size: 14px;
+    color: #8A7968;
+    font-style: italic;
+    margin-bottom: 28px;
+    line-height: 1.65;
+  }
+  .secret-item {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .secret-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .secret-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 3px;
+  }
+  .secret-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .secret-desc {
+    font-size: 13px;
+    color: #C8B9A8;
+    line-height: 1.65;
+  }
+
+  /* ── UPGRADE CTA ── */
+  .upgrade-cta {
+    padding: 48px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .upgrade-cta .uc-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .upgrade-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .upgrade-cta h2 em { font-style: italic; color: var(--orange); }
+  .upgrade-cta p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+  }
+  .upgrade-cta .price-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 28px 40px 40px;
+  }
+  .footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .footer .brand em { color: var(--orange); font-style: italic; }
+  .footer .tagline {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .footer .links {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer .links a { color: var(--muted); text-decoration: underline; }
+  .divider { margin: 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-eyebrow">THE PREMIUM EDITION · ISSUE №01</div>
+    <div class="cover-brand">Good Vibes in Bologna</div>
+    <div class="cover-divider"></div>
+    <h1>The Magazine<em>Issue №01</em></h1>
+    <div class="cover-subtitle">Spring · The Hidden Edition</div>
+    <div class="cover-tagline">"The spots they don't put<br>on the tourist maps."</div>
+  </div>
+
+  <!-- PREMIUM BADGE -->
+  <div class="premium-badge">✦ PREMIUM SUBSCRIBER EDITION · NOT FOR FORWARDING ✦</div>
+
+  <!-- LETTER FROM EDITOR -->
+  <div class="letter">
+    <div class="letter-label">A NOTE FROM THE EDITOR</div>
+    <h2>The Bologna that locals<br><em>actually live in.</em></h2>
+    <p>There's a version of Bologna you'll find on every travel site — tortellini, the Two Towers, Piazza Maggiore at golden hour. It's not wrong. It's just not the whole story.</p>
+    <p>This magazine exists for the other version. The one that takes a little longer to find, requires knowing someone, or at least knowing where to look. The confidential dinner in a private living room. The medieval trattoria in a borgo most people drive past. The market that locals actually go to on Sunday mornings, not the one that shows up in every Instagram reel.</p>
+    <p>Bologna rewards the curious. Everything in this issue is real, tested, and genuinely local. Some of these places have no online presence at all. We hope it stays that way.</p>
+    <div class="signature">— Good Vibes in Bologna</div>
+  </div>
+
+  <!-- CONTENTS -->
+  <div class="contents">
+    <div class="contents-label">WHAT'S INSIDE THIS ISSUE</div>
+    <div class="contents-item">
+      <div class="contents-num">1</div>
+      <div class="contents-info">
+        <div class="contents-cat">Confidential Dining</div>
+        <div class="contents-title">Parlor — Dinner in Someone's Living Room</div>
+        <div class="contents-sub">The address is not public. That's intentional.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">2</div>
+      <div class="contents-info">
+        <div class="contents-cat">Hidden Bologna</div>
+        <div class="contents-title">Nonna Rosa — Bolognese Culture Before It Goes Viral</div>
+        <div class="contents-sub">The experience locals are protective about.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">3</div>
+      <div class="contents-info">
+        <div class="contents-cat">For the Girlies</div>
+        <div class="contents-title">Your Bologna Day, Curated — From Breakfast to Last Drink</div>
+        <div class="contents-sub">Caffè dei Gomitoli → Ruggine → Odd. A perfect day.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">4</div>
+      <div class="contents-info">
+        <div class="contents-cat">Gastronomic Getaway</div>
+        <div class="contents-title">Trattoria del Borgo, Monteveglio</div>
+        <div class="contents-sub">One hour from Bologna. A medieval borgo. Worth it.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">5</div>
+      <div class="contents-info">
+        <div class="contents-cat">Family Visit Guide</div>
+        <div class="contents-title">Gilberto in San Lorenzo in Collina — The Real Thing</div>
+        <div class="contents-sub">Where you take your parents when they want the true Bologna.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">6</div>
+      <div class="contents-info">
+        <div class="contents-cat">Market Master Guide</div>
+        <div class="contents-title">All Six Markets Worth Your Sunday Morning</div>
+        <div class="contents-sub">Ranked, described, and told when to arrive.</div>
+      </div>
+    </div>
+    <div class="contents-item">
+      <div class="contents-num">7</div>
+      <div class="contents-info">
+        <div class="contents-cat">Bologna's Secrets</div>
+        <div class="contents-title">Seven Things You Walk Past Every Day Without Knowing</div>
+        <div class="contents-sub">The whisper wall, the hidden canal, Neptune's real secret.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 1: PARLOR -->
+  <div class="chapter-divider">
+    <div class="chapter-num">1</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">Confidential Dining</div>
+      <div class="chapter-title">Parlor — <em>A Private Table</em></div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-label">THE MOST INTIMATE DINNER IN BOLOGNA</div>
+    <h3>Parlor — Dinner in <em>Someone's Living Room</em></h3>
+    <div class="article-meta">Bologna centro · Reservation only · Limited seats · Address given on booking</div>
+
+    <p>The address is sent to you when you confirm your reservation. That's the first thing you need to know about Parlor. There is no sign outside. There is no menu posted online. There is no Instagram account worth speaking of. What there is: a private apartment in Bologna's historic centre, a table that seats twelve, a host who has been doing this for years, and food that feels like what would happen if your most talented friend decided to cook for you properly.</p>
+
+    <div class="pull-quote">
+      <p>"This is the Bologna that residents experience and visitors rarely find — not because it's hidden exactly, but because you have to know it exists to look for it."</p>
+    </div>
+
+    <p>The format is a set menu — what's available, what's seasonal, what's good this week. Emilian classics reinterpreted without fuss: handmade pasta, local cured meats, a secondi that changes weekly. Wine is Emilian and deliberately chosen. The evening lasts as long as the conversation does, which is usually longer than you planned.</p>
+
+    <p>Parlor isn't cheap. It isn't supposed to be. It's an experience in the original sense of the word — you're a guest in someone's home, eating food made specifically for that evening. Bologna has many wonderful restaurants. This is something different.</p>
+
+    <div class="need-to-know">
+      <div class="ntk-label">NEED TO KNOW</div>
+      <div class="ntk-row">
+        <span class="ntk-key">Book</span>
+        <span>Reservation only — contact via DM or the address given at booking. Groups of 4 minimum.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">When</span>
+        <span>Thursday to Saturday evenings. Starts 20:00.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Price</span>
+        <span>€55–70 per person, wine included. Worth every euro.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Note</span>
+        <span>Please don't share the address publicly. The experience depends on it remaining what it is.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 2: NONNA ROSA -->
+  <div class="chapter-divider">
+    <div class="chapter-num">2</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">Hidden Bologna</div>
+      <div class="chapter-title">Nonna Rosa — <em>Before It Goes Viral</em></div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-label">BOLOGNESE CULTURE, UNFILTERED</div>
+    <h3>Nonna Rosa — <em>The Real Immersion</em></h3>
+    <div class="article-meta">Bologna · Not viral yet · Please keep it that way</div>
+
+    <p>There's a moment in every city when a local gem crosses into Instagram-famous and something about it changes permanently. Nonna Rosa hasn't crossed that line yet. It sits in a neighbourhood that visitors don't usually reach — not far from the centre, but far enough. The crowd is entirely local. The food is what Bologna actually eats when nobody's watching.</p>
+
+    <p>Nonna Rosa isn't just a restaurant — it's an immersion in a way of eating that's becoming harder to find even in Bologna itself. The kind of place where the secondi changes based on what was good at the market that morning. Where the tablecloths have seen decades of lunches. Where the person taking your order knows what you should order and will tell you.</p>
+
+    <div class="pull-quote">
+      <p>"Go here before the food press discovers it. Go here and order whatever they tell you to. Go here and sit for two hours."</p>
+    </div>
+
+    <p>This is the Bologna your bolognese friends would take you to. Not to impress you — to include you.</p>
+
+    <div class="need-to-know">
+      <div class="ntk-label">NEED TO KNOW</div>
+      <div class="ntk-row">
+        <span class="ntk-key">When</span>
+        <span>Lunch and dinner. Closed one day midweek — check before you go.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Reserve</span>
+        <span>Worth calling ahead for dinner. Lunch is usually fine without.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Order</span>
+        <span>Ask what's good today. Accept whatever they say without hesitation.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 3: FOR THE GIRLIES -->
+  <div class="chapter-divider">
+    <div class="chapter-num">3</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">For the Girlies</div>
+      <div class="chapter-title">Your Perfect <em>Bologna Day</em></div>
+    </div>
+  </div>
+
+  <div class="girlie-header">
+    <div class="gh-label">FOR THE GIRLIES ✦</div>
+    <h2>From breakfast to last drink,<br><em>a day that works.</em></h2>
+    <p>This is a day for you and the people you actually like. No sightseeing guilt. No compromise. Three places, one beautiful day. Bologna at its most liveable.</p>
+  </div>
+
+  <div class="article" style="border-bottom: none;">
+    <div class="article-label">MORNING — 9:00</div>
+    <h3>Caffè dei Gomitoli — <em>Breakfast & Knitting</em></h3>
+    <div class="article-meta">Bologna centro · Opens 9:00 · Bring your project or borrow one</div>
+    <p>Start here. Caffè dei Gomitoli is the best-kept soft secret in Bologna — a café that runs breakfast knitting sessions on weekend mornings. Good coffee, good pastry, and someone will hand you needles and show you a stitch if you want. The regulars are warm, the atmosphere is unhurried, and you'll leave feeling like you belong here. Which is a rare thing for a café to achieve. Stay until 11:00 at least.</p>
+  </div>
+
+  <div class="article">
+    <div class="article-label">AFTERNOON — APERITIVO AT 18:30</div>
+    <h3>Ruggine — <em>The €10 Spritz That Changes Everything</em></h3>
+    <div class="article-meta">Via del Pratello · From 18:30 · No reservation · Queue expected</div>
+    <p>After a slow afternoon doing exactly nothing useful in the city (this is non-negotiable), you end up here. The queue at Ruggine is not a problem — it's part of the ritual. You wait for fifteen minutes with a group of strangers and by the time you're inside you've already started the evening. The Spritz Emiliano (Lambrusco-based), the tagliere, the pavement. This is the aperitivo you'll describe to people back home.</p>
+  </div>
+
+  <div class="article">
+    <div class="article-label">EVENING — DINNER</div>
+    <h3>Odd — <em>Fancy Food for Fancy People</em></h3>
+    <div class="article-meta">Bologna centro · Dinner · Reserve ahead · Smart casual</div>
+    <p>Odd is a touch performative, which is entirely fine when the performance is good. The food is precise, the room is beautiful, and you'll feel appropriately dressed-up in a way that Bologna rarely requires. This is the dinner you come to after aperitivo when you've decided the evening should continue properly. Order the tasting menu if you're feeling celebratory. Go à la carte if you're still full from the tagliere. Either works.</p>
+
+    <div class="need-to-know">
+      <div class="ntk-label">THE PERFECT TIMELINE</div>
+      <div class="ntk-row">
+        <span class="ntk-key">9:00</span>
+        <span>Caffè dei Gomitoli — breakfast, knitting, slow morning</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">12:00–17:00</span>
+        <span>Free time. The city. A walk. A nap. Piazza Aldrovandi kiosks if you need a midday drink.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">18:30</span>
+        <span>Ruggine — aperitivo, the queue, the tagliere, the whole thing</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">20:30</span>
+        <span>Odd — dinner, dressed up, the evening's proper act two</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 4: GASTRONOMIC GETAWAY -->
+  <div class="chapter-divider">
+    <div class="chapter-num">4</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">Gastronomic Getaway</div>
+      <div class="chapter-title">Trattoria del Borgo, <em>Monteveglio</em></div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-label">AN HOUR FROM THE CITY · WORTH THE DRIVE</div>
+    <h3>Trattoria del Borgo — <em>The Medieval Escape</em></h3>
+    <div class="article-meta">Monteveglio · 45 min from Bologna · Lunch only on Sundays · Reserve ahead</div>
+
+    <p>Monteveglio is a medieval borgo in the Apennine foothills — the kind of place that hasn't changed much in several centuries and seems entirely untroubled by this. An abbey, stone streets, a view over vineyards. Trattoria del Borgo sits inside it. The whole thing feels slightly unreal in the best way.</p>
+
+    <p>The food is Emilian hill country cooking: tortelloni with butter and sage, a secondi of something braised and slow, dessert that involves things you can only get locally. The wine is from producers within walking distance of where you're sitting. The room is the kind of room where conversations happen naturally and phones stop feeling urgent.</p>
+
+    <div class="pull-quote">
+      <p>"This is what people mean when they say they want to experience Italy. Not a restaurant that simulates this feeling — the actual place."</p>
+    </div>
+
+    <p>Sunday lunch here is a proper commitment: two hours minimum, several courses, a long drive back through the hills. Bring people you can sit with for that long. It's the perfect use of a Sunday.</p>
+
+    <div class="need-to-know">
+      <div class="ntk-label">GETTING THERE</div>
+      <div class="ntk-row">
+        <span class="ntk-key">By car</span>
+        <span>45 min from Bologna centro. Parking available in the borgo.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Reserve</span>
+        <span>Essential, especially for Sunday lunch. Call at least a week ahead.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">When</span>
+        <span>Sunday lunch is the main event. Some weekday evenings. Check their schedule.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 5: GILBERTO -->
+  <div class="chapter-divider">
+    <div class="chapter-num">5</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">Family Visit Guide</div>
+      <div class="chapter-title">Gilberto — <em>The Real Bologna</em></div>
+    </div>
+  </div>
+
+  <div class="article">
+    <div class="article-label">WHEN FAMILY COMES AND WANTS IT REAL</div>
+    <h3>Gilberto, San Lorenzo in Collina — <em>Non-Touristic Bologna at Its Finest</em></h3>
+    <div class="article-meta">San Lorenzo in Collina · 30 min from Bologna · Family-run · Reserve ahead</div>
+
+    <p>Your family is visiting. They want to eat. They don't want tourist-trap tagliatelle al ragù served by someone who learned the recipe six months ago. They want the real thing, the version Bolognesi actually know, in a place where the family running it has been doing this for decades.</p>
+
+    <p>Gilberto in San Lorenzo in Collina is exactly that. A family-run trattoria on the Bologna hills, thirty minutes from the city, no tourists, no performance. The kind of place where the grandmother is probably in the kitchen and the son takes your order. The menu is what it is — whatever's good, whatever's seasonal, the classics done correctly. Tagliatelle with ragù that has been cooking since early morning. A secondi that isn't trying to be creative.</p>
+
+    <p>The setting — the hills, the old trattoria building, the view — does something to people. Your family will have a lunch they talk about for years. You'll finally have a definitive answer for "where should we eat in Bologna?"</p>
+
+    <div class="need-to-know">
+      <div class="ntk-label">PRACTICAL</div>
+      <div class="ntk-row">
+        <span class="ntk-key">Getting there</span>
+        <span>Car recommended. 30 min from Bologna centro. The drive through the hills is part of it.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Reserve</span>
+        <span>Absolutely required, especially for Sunday lunch and any weekend.</span>
+      </div>
+      <div class="ntk-row">
+        <span class="ntk-key">Budget</span>
+        <span>Honest trattoria prices. This is not expensive. Order the ragù.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 6: MARKET GUIDE -->
+  <div class="chapter-divider">
+    <div class="chapter-num">6</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">The Complete Guide</div>
+      <div class="chapter-title">All Six Markets — <em>Ranked & Described</em></div>
+    </div>
+  </div>
+
+  <div class="market-grid">
+    <div class="mg-label">BOLOGNA'S MARKET SCENE, PROPERLY EXPLAINED</div>
+    <h3>Six markets. One definitive guide.<br>You're welcome.</h3>
+
+    <div class="market-item">
+      <div class="market-name">Rail Market @ Scalo San Donato</div>
+      <div class="market-when">Sunday morning · Via Casarini · Free · Best before noon</div>
+      <div class="market-desc">The one for objects. A former rail yard turned secondhand market — vinyl, ceramics, furniture, unexplainable things you'll buy anyway. More curated than a flea market, less pretentious than a boutique. The crowd is exactly who you want to spend Sunday morning with. Arrive early. The good finds go fast and so does the atmosphere.</div>
+    </div>
+
+    <div class="market-item">
+      <div class="market-name">Mercato Ritrovato</div>
+      <div class="market-when">Saturday morning · Slow Food · Piazza Cavour · From 8:00</div>
+      <div class="market-desc">The one for food. Slow Food producers from across Emilia-Romagna: raw honey, aged Parmigiano wheels, fresh pasta, Lambrusco from small farms. You buy bread and cheese and eat it on a bench immediately. This is the market for eating. It fills up by 10:00. Come early, buy more than you think you need.</div>
+    </div>
+
+    <div class="market-item">
+      <div class="market-name">Era Ora Market</div>
+      <div class="market-when">Periodic · Check dates · Vintage & design focus</div>
+      <div class="market-desc">Curated vintage and contemporary design. The most selective of the Bologna markets — everything here has been chosen rather than simply gathered. Expect small ceramics studios, independent textile designers, vintage fashion with actual taste. Not every weekend. Worth checking the schedule in advance.</div>
+    </div>
+
+    <div class="market-item">
+      <div class="market-name">Armadio Circolare</div>
+      <div class="market-when">Periodic · Circular fashion · Young designers</div>
+      <div class="market-desc">The sustainable fashion market with a university-city energy. Second-hand clothing, upcycled pieces, young Bolognese designers selling their work. The crowd is students and creative people in their twenties. The prices are very reasonable. Good for an afternoon when you want something slightly different from the usual market experience.</div>
+    </div>
+
+    <div class="market-item">
+      <div class="market-name">Mercato delle Pulci</div>
+      <div class="market-when">Sunday · Piazza VIII Agosto · From early morning</div>
+      <div class="market-desc">The proper flea market. Chaotic, affordable, slightly overwhelming in the best way. Antiques, household objects, old books, prints, kitchenware. This is the market for those who enjoy the treasure-hunt version — you'll find nothing, then find exactly what you were looking for without knowing it. Cash only. Bring patience.</div>
+    </div>
+
+    <div class="market-item">
+      <div class="market-name">Cire Market</div>
+      <div class="market-when">Periodic · Artisan crafts · Check location</div>
+      <div class="market-desc">Artisan and maker market — the best of the small producer scene in Bologna. Ceramics, candles, prints, small-batch food products. The vendors are the people who made the things. Worth it for the conversations as much as the shopping.</div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 7: SECRETS -->
+  <div class="chapter-divider">
+    <div class="chapter-num">7</div>
+    <div class="chapter-info">
+      <div class="chapter-cat">Bologna's Secrets</div>
+      <div class="chapter-title">Seven Things You Walk Past <em>Every Day</em></div>
+    </div>
+  </div>
+
+  <div class="secrets">
+    <div class="s-label">WHAT MOST PEOPLE NEVER NOTICE</div>
+    <h2>Seven secrets Bologna<br><em>has been keeping.</em></h2>
+    <div class="intro-text">Bologna is full of things that have been hiding in plain sight for centuries. A city with a long tradition of secrets — some architectural, some acoustic, some pure mythology. Here are seven worth knowing.</div>
+
+    <div class="secret-item">
+      <div class="secret-name">The Whisper Wall</div>
+      <div class="secret-tag">Piazza Maggiore · Free · Works best when it's quiet</div>
+      <div class="secret-desc">Stand in one corner of the vaulted arch at Palazzo del Podestà. Send someone to the diagonally opposite corner. Whisper into the wall. They'll hear you clearly across the space — and nobody between you will hear a word. The architecture has been doing this for centuries. Locals use it to impress visitors. Now you can use it to impress someone else.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">The Little Venice Window</div>
+      <div class="secret-tag">Via Piella · 2 min from Quadrilatero · Small window in wall</div>
+      <div class="secret-desc">A small window cut into a wall on Via Piella reveals Bologna's lost canal network — a view so unexpectedly beautiful that people from nearby towns have been mistaken for Venice photos. The canals once powered mills across the city. Most were covered in the 20th century. This window is one of the last views into that other Bologna.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">Neptune's Hidden Geometry</div>
+      <div class="secret-tag">Piazza del Nettuno · Stand near the Salaborsa entrance</div>
+      <div class="secret-desc">The Neptune Fountain was designed with a deliberate optical effect — from a specific angle near the Salaborsa library entrance, the raised finger of Neptune becomes something else entirely. The 16th-century sculptor left this in. Bologna has known about it for 400 years. The city is delighted by it.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">The Latin Inscription Nobody Reads</div>
+      <div class="secret-tag">Beginning of Via dell'Indipendenza · Look up at the portico ceiling</div>
+      <div class="secret-desc">"Panis Vita, Canabis Protectio, Vinum Laetitia" — Bread is life, hemp is protection, wine is joy. An inscription on the ceiling of the portico at the start of Via dell'Indipendenza that dates to the Middle Ages, when hemp was a vital part of the Bolognese economy. Everyone walks under it. Almost nobody looks up.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">The World's Longest Portico</div>
+      <div class="secret-tag">San Luca · 3.8km · 666 arches · Starts from Porta Saragozza</div>
+      <div class="secret-desc">Everyone knows the portico to San Luca exists. Most people take a car or cable car. The ones who walk it — all 3.8km, all 666 arches — understand why Bologna considers its porticoes a UNESCO heritage site. It's meditative and slightly absurd and genuinely beautiful. Allow 2 hours up. Budget for a taxi back down.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">The Anatomical Theatre</div>
+      <div class="secret-tag">Archiginnasio · Piazza Galvani 1 · Small entrance fee</div>
+      <div class="secret-desc">Inside the Archiginnasio — the original university building from 1563 — is an anatomical theatre carved entirely from spruce wood, where cadaver dissections were conducted as public lectures from the 1600s. It was destroyed in WWII and meticulously reconstructed. You can sit in the tiered wooden seats and look down at where the dissection table was. It is extraordinary.</div>
+    </div>
+
+    <div class="secret-item">
+      <div class="secret-name">The Broken Vase on Asinelli Tower</div>
+      <div class="secret-tag">Torre degli Asinelli · 498 steps · The vase may not exist</div>
+      <div class="secret-desc">Legend says a broken vase sits at the top of the Asinelli Tower, placed there to commemorate a peacefully resolved dispute. Nobody has ever confirmed finding it. The same legend says that students who climb the tower before graduating will fail their degree. Bologna's university culture takes both legends with equal seriousness.</div>
+    </div>
+  </div>
+
+  <!-- UPGRADE CTA -->
+  <div class="upgrade-cta">
+    <div class="uc-label">GOOD VIBES IN BOLOGNA</div>
+    <h2>More Bologna,<br><em>every single week.</em></h2>
+    <p>The premium magazine continues weekly — deeper picks, longer stories, and the spots that take longer to find. Subscribe and never miss what's worth knowing in Bologna.</p>
+    <a href="#" class="btn">GET THE FULL SUBSCRIPTION →</a>
+    <div class="price-note">Weekly delivery · Cancel any time · Everything actually local</div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="brand">Good Vibes <em>in Bologna</em></div>
+    <div class="tagline">Bologna's curated weekly city guide</div>
+    <div class="links">
+      <a href="#">Unsubscribe</a>
+      <span class="divider">·</span>
+      <a href="#">Privacy Policy</a>
+      <span class="divider">·</span>
+      goodvibesinbologna.com
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
